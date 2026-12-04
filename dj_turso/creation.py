@@ -119,10 +119,8 @@ class DatabaseCreation(SqliteDatabaseCreation):
         self.connection.close()
 
     def vacuum_into(self, database_name: str) -> None:
-        # Turso takes only a string literal path, not a parameter.
-        quoted_name = "'{}'".format(database_name.replace("'", "''"))
         with self.connection.cursor() as cursor:
-            cursor.execute(f"VACUUM INTO {quoted_name}")
+            cursor.execute("VACUUM INTO %s", [database_name])
 
     def _destroy_test_db(self, test_database_name: str, verbosity: int) -> None:
         if not self.is_in_memory_db(test_database_name):

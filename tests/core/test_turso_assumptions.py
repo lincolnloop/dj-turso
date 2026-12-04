@@ -6,7 +6,6 @@ test backs.
 """
 
 import collections.abc
-import pathlib
 import typing as t
 
 import pytest
@@ -142,17 +141,6 @@ def test_turso_refuses(message: str, sql: str) -> None:
         connection.execute(sql)
 
     assert str(excinfo.value) == message
-
-
-def test_turso_vacuum_into_refuses_parameter(tmp_path: pathlib.Path) -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-
-    with pytest.raises(turso.DatabaseError) as excinfo:
-        connection.execute("VACUUM INTO ?", (str(tmp_path / "copy.db"),))
-
-    assert (
-        str(excinfo.value) == "Parse error: VACUUM INTO requires a string literal path"
-    )
 
 
 def test_turso_foreign_key_check_reports_no_rows() -> None:

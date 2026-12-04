@@ -110,12 +110,6 @@ where = ["dj_turso/compiler.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso VACUUM INTO takes only a string literal path"
-test = "tests/core/test_turso_assumptions.py::test_turso_vacuum_into_refuses_parameter"
-where = ["dj_turso/creation.py"]
-
-[[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
 name = "Turso PRAGMA foreign_key_check reports no rows"
 test = "tests/core/test_turso_assumptions.py::test_turso_foreign_key_check_reports_no_rows"
 where = ["dj_turso/base.py"]
