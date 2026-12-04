@@ -10,6 +10,26 @@ import typing as t
 
 import pytest
 import turso
+import turso_serverless
+
+
+# Turso Cloud runs an older engine than the locked pyturso; these facts hold there
+# alone. The Cloud database outlives each test: drop the tables the tests write.
+@pytest.fixture
+def cloud_cursor(
+    cloud_settings: dict[str, t.Any],
+) -> collections.abc.Iterator[t.Any]:
+    hostname = cloud_settings["NAME"].removeprefix("turso://")
+    connection = turso_serverless.connect(
+        f"https://{hostname}",
+        auth_token=cloud_settings["OPTIONS"]["auth_token"],
+        isolation_level=None,
+    )
+    cursor = connection.cursor()
+    yield cursor
+    for table_name in ("child", "parent"):
+        cursor.execute(f"DROP TABLE IF EXISTS {table_name}")
+    connection.close()
 
 
 @pytest.mark.parametrize(
@@ -143,17 +163,6 @@ def test_turso_refuses(message: str, sql: str) -> None:
     assert str(excinfo.value) == message
 
 
-def test_turso_foreign_key_check_reports_no_rows() -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-    connection.execute("CREATE TABLE p (id INTEGER PRIMARY KEY)")
-    connection.execute(
-        "CREATE TABLE ch (id INTEGER PRIMARY KEY, p_id INTEGER REFERENCES p(id))"
-    )
-    connection.execute("INSERT INTO ch VALUES (1, 99)")
-
-    assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
-
-
 def test_turso_keeps_autoincrement_counter_in_own_table() -> None:
     connection = turso.connect(":memory:", isolation_level=None)
     connection.execute("CREATE TABLE ai (id INTEGER PRIMARY KEY AUTOINCREMENT)")
@@ -167,18 +176,6 @@ def test_turso_keeps_autoincrement_counter_in_own_table() -> None:
         ("ai",),
         ("sqlite_sequence",),
     ]
-
-
-def test_turso_lowercases_index_names() -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-    connection.execute("CREATE TABLE v (n TEXT)")
-    connection.execute('CREATE INDEX "MyIdx" ON v (n)')
-
-    rows = connection.execute(
-        "SELECT name FROM sqlite_master WHERE type = 'index'"
-    ).fetchall()
-
-    assert rows == [("myidx",)]
 
 
 def test_turso_memory_database_is_per_connection() -> None:
@@ -305,3 +302,26 @@ def test_pyturso_returning_write_raises_constraint_error_on_fetch() -> None:
         cursor.fetchall()
 
     assert str(excinfo.value) == "UNIQUE constraint failed: u.a"
+
+
+def test_turso_cloud_foreign_key_check_reports_no_rows(cloud_cursor: t.Any) -> None:
+    cloud_cursor.execute("CREATE TABLE parent (id INTEGER PRIMARY KEY)")
+    cloud_cursor.execute(
+        "CREATE TABLE child (id INTEGER PRIMARY KEY, "
+        "parent_id INTEGER REFERENCES parent(id))"
+    )
+    cloud_cursor.execute("PRAGMA foreign_keys = OFF")
+    cloud_cursor.execute("INSERT INTO child VALUES (1, 99)")
+
+    cloud_cursor.execute("PRAGMA foreign_key_check")
+
+    assert cloud_cursor.fetchall() == []
+
+
+def test_turso_cloud_lowercases_index_names(cloud_cursor: t.Any) -> None:
+    cloud_cursor.execute("CREATE TABLE parent (name TEXT)")
+    cloud_cursor.execute('CREATE INDEX "MyIdx" ON parent (name)')
+
+    cloud_cursor.execute("SELECT name FROM sqlite_master WHERE type = 'index'")
+
+    assert cloud_cursor.fetchall() == [("myidx",)]

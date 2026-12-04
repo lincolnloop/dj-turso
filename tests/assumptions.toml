@@ -110,8 +110,8 @@ where = ["dj_turso/compiler.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso PRAGMA foreign_key_check reports no rows"
-test = "tests/core/test_turso_assumptions.py::test_turso_foreign_key_check_reports_no_rows"
+name = "Turso Cloud's PRAGMA foreign_key_check reports no rows"
+test = "tests/core/test_turso_assumptions.py::test_turso_cloud_foreign_key_check_reports_no_rows"
 where = ["dj_turso/base.py"]
 
 [[assumption]]
@@ -122,8 +122,8 @@ where = ["dj_turso/introspection.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso lowercases index names"
-test = "tests/core/test_turso_assumptions.py::test_turso_lowercases_index_names"
+name = "Turso Cloud lowercases index names"
+test = "tests/core/test_turso_assumptions.py::test_turso_cloud_lowercases_index_names"
 where = ["dj_turso/introspection.py"]
 
 [[assumption]]
@@ -306,8 +306,8 @@ where = ["tests/utils.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-manual = "Turso Cloud runs a newer engine than the locked pyturso; its drift shows in the target-parametrized tests, not here"
-name = "Raw-engine tests run on local pyturso only"
+manual = "Turso Cloud runs an older engine than the locked pyturso; raw-engine tests run on local pyturso except the test_turso_cloud_* ones, and other drift shows in the target-parametrized tests"
+name = "Raw-engine tests run on local pyturso, Cloud-only facts on Turso Cloud"
 verified = "2026-11-23 pyturso 0.8.4"
 where = ["tests/core/test_turso_assumptions.py"]
 
