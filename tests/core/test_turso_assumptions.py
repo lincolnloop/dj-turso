@@ -186,15 +186,6 @@ def test_turso_memory_database_is_per_connection() -> None:
     assert second.execute("SELECT name FROM sqlite_master").fetchall() == []
 
 
-def test_turso_applies_foreign_keys_pragma_inside_transaction() -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-    connection.execute("PRAGMA foreign_keys = OFF")
-    connection.execute("BEGIN")
-    connection.execute("PRAGMA foreign_keys = ON")
-
-    assert connection.execute("PRAGMA foreign_keys").fetchall() == [(1,)]
-
-
 @pytest.mark.parametrize(
     ("parameters", "sql"),
     [

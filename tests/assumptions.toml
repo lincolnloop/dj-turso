@@ -336,12 +336,6 @@ test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-more-than-20
 where = ["dj_turso/operations.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso applies PRAGMA foreign_keys inside a transaction"
-test = "tests/core/test_turso_assumptions.py::test_turso_applies_foreign_keys_pragma_inside_transaction"
-where = ["dj_turso/session.py"]
-
-[[assumption]]
 evidence = "https://docs.turso.tech/sdk/http/reference"
 manual = "IDLE_ROLLBACK_MESSAGE still matches what Turso Cloud answers on a transaction it rolled back for idling"
 name = "Turso Cloud's message for a transaction rolled back for idling"

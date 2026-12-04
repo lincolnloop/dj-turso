@@ -143,7 +143,7 @@ class KeepAliveSession(serverless_session.Session):
             self.transaction_lost = True
             raise LostTransactionError
         # Read back, not copied: inside a transaction SQLite ignores the pragma, and
-        # Turso applies it.
+        # Turso Cloud's engine applies it.
         if FOREIGN_KEYS_ASSIGNMENT_REGEX.match(sql):
             enabled = self.execute_stmt("PRAGMA foreign_keys").rows[0][0]
             self.foreign_keys_statement = f"PRAGMA foreign_keys = {enabled}"
