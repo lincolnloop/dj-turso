@@ -52,7 +52,6 @@ def test_invalid_sql_raises_operational_error_with_cause(
     assert utils.get_cause_chain(excinfo.value) == [
         django.db.OperationalError,
         target.Database.OperationalError,
-        target.Database.DatabaseError,
     ]
 
 

@@ -1,13 +1,11 @@
 """The PEP 249 driver behind a connection, chosen from the database NAME."""
 
 import collections.abc
-import contextlib
 import types
 import typing as t
 import urllib.parse
 
 import turso
-from turso import _turso
 
 # Remote names need the serverless extra; without it, local names still work.
 try:
@@ -97,15 +95,3 @@ def is_always_usable(connection: t.Any) -> bool:
 def set_up_local_session(connection: t.Any, statements: list[str]) -> None:
     for statement in statements:
         connection.execute(statement)
-
-
-# pyturso raises SQLite's generic error code, stdlib sqlite3's OperationalError, as
-# bare DatabaseError; only the engine's own class, left as context, tells it apart.
-@contextlib.contextmanager
-def relabel_engine_errors() -> collections.abc.Iterator[None]:
-    try:
-        yield
-    except turso.DatabaseError as exc:
-        if type(exc) is turso.DatabaseError and type(exc.__context__) is _turso.Error:
-            raise turso.OperationalError(*exc.args) from exc
-        raise

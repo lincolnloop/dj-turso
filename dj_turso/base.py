@@ -87,8 +87,7 @@ class DatabaseWrapper(sqlite_base.DatabaseWrapper):
     def get_new_connection(self, conn_params: dict[str, t.Any]) -> t.Any:
         # Test database setup swaps NAME after init, possibly from a URL to a file.
         self.Database = drivers.get_database_module(conn_params["database"])
-        with drivers.relabel_engine_errors():
-            connection = self.Database.connect(**conn_params)
+        connection = self.Database.connect(**conn_params)
         init_commands = filter(None, map(str.strip, self.init_commands))
         self.Database.set_up_session(
             connection, ["PRAGMA foreign_keys = ON", *init_commands]

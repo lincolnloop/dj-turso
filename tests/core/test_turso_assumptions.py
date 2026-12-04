@@ -11,7 +11,6 @@ import typing as t
 
 import pytest
 import turso
-from turso import _turso
 
 
 @pytest.mark.parametrize(
@@ -327,13 +326,3 @@ def test_pyturso_returning_write_raises_constraint_error_on_fetch() -> None:
         cursor.fetchall()
 
     assert str(excinfo.value) == "UNIQUE constraint failed: u.a"
-
-
-def test_pyturso_raises_engine_error_as_bare_database_error() -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-
-    with pytest.raises(turso.DatabaseError) as excinfo:
-        connection.execute("SELECT * FROM missing")
-
-    assert type(excinfo.value) is turso.DatabaseError
-    assert type(excinfo.value.__context__) is _turso.Error
