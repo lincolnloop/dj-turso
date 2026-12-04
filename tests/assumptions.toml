@@ -6,13 +6,13 @@
 # its workaround can go.
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso date functions know no time zone names"
 test = "tests/core/test_turso_assumptions.py::test_turso_answers[date-functions-know-no-time-zones]"
 where = ["dj_turso/operations.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso ignores a negative ROUND precision"
 test = "tests/core/test_turso_assumptions.py::test_turso_answers[negative-round-precision-ignored]"
 where = ["dj_turso/compiler.py"]
@@ -24,80 +24,80 @@ test = "tests/core/test_turso_assumptions.py::test_turso_answers[regexp-backrefe
 where = ["dj_turso/compiler.py", "dj_turso/features.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso STDDEV is the sample deviation"
 test = "tests/core/test_turso_assumptions.py::test_turso_answers[stddev-is-sample]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso UUID functions return a blob"
 test = "tests/core/test_turso_assumptions.py::test_turso_answers[uuid-functions-return-blob]"
 where = ["dj_turso/compiler.py", "dj_turso/features.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no BIT_AND aggregate"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-bit-and-aggregate]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no BIT_OR aggregate"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-bit-or-aggregate]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no BIT_XOR aggregate"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-bit-xor-aggregate]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 manual = "COMPAT.md still lists generated columns as virtual only"
 name = "Turso has no STORED generated columns"
-verified = "2026-11-23 pyturso 0.8.4"
+verified = "2026-12-04 pyturso 0.9.0rc8"
 where = ["dj_turso/features.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no MD5 function"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-md5-function]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no SHA1 function"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-sha1-function]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no SHA224 function"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-sha224-function]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no SHA256 function"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-sha256-function]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no SHA384 function"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-sha384-function]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no SHA512 function"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-sha512-function]"
 where = ["dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso has no XOR operator"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-xor-operator]"
 where = ["dj_turso/compiler.py"]
@@ -109,7 +109,7 @@ test = "tests/core/test_turso_assumptions.py::test_turso_cloud_foreign_key_check
 where = ["dj_turso/base.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso keeps each AUTOINCREMENT counter in a table of its own"
 test = "tests/core/test_turso_assumptions.py::test_turso_keeps_autoincrement_counter_in_own_table"
 where = ["dj_turso/introspection.py"]
@@ -121,31 +121,31 @@ test = "tests/core/test_turso_assumptions.py::test_turso_cloud_lowercases_index_
 where = ["dj_turso/introspection.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso gives each :memory: connection a database of its own"
 test = "tests/core/test_turso_assumptions.py::test_turso_memory_database_is_per_connection"
 where = ["dj_turso/creation.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "turso_version() exists on the Turso engine"
 test = "tests/core/test_connection.py::test_turso_engine_passes_database_check[pyturso]"
 where = ["dj_turso/base.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso binds qmark placeholders"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_binds_placeholders[qmark]"
 where = ["dj_turso/cursor.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso binds named placeholders"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_binds_placeholders[named]"
 where = ["dj_turso/cursor.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso reads no format placeholders"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-format-placeholders]"
 where = ["dj_turso/cursor.py"]
@@ -157,37 +157,37 @@ test = "tests/core/test_turso_assumptions.py::test_driver_lacks_stdlib_api[serve
 where = ["dj_turso/drivers.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso connections have no backup()"
 test = "tests/core/test_turso_assumptions.py::test_driver_lacks_stdlib_api[no-backup]"
 where = ["dj_turso/creation.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso connections have no create_function()"
 test = "tests/core/test_turso_assumptions.py::test_driver_lacks_stdlib_api[no-create-function]"
 where = ["dj_turso/operations.py", "dj_turso/compiler.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso connect() takes no check_same_thread"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_connect_refuses_stdlib_option[check-same-thread]"
 where = ["dj_turso/base.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso connect() takes no detect_types"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_connect_refuses_stdlib_option[detect-types]"
 where = ["dj_turso/base.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso connect() takes no uri"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_connect_refuses_stdlib_option[uri]"
 where = ["dj_turso/base.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso executemany() with no parameters reports rowcount -1"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_executemany_without_parameters_reports_minus_one"
 where = ["dj_turso/cursor.py"]
@@ -199,13 +199,13 @@ test = "tests/core/test_turso_assumptions.py::test_turso_serverless_sends_intege
 where = ["dj_turso/cursor.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso binds only None, numbers, strings and bytes"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_refuses_unbindable_parameter"
 where = ["dj_turso/cursor.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
+evidence = "https://github.com/tursodatabase/turso/tree/v0.9.0-pre.8/bindings/python"
 name = "pyturso holds a RETURNING write open until its rows are fetched"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_holds_returning_write_open_until_fetched"
 where = ["dj_turso/cursor.py"]
@@ -293,26 +293,26 @@ verified = "2026-11-23 docs.turso.tech"
 where = ["tests/utils.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 manual = "Turso Cloud runs an older engine than the locked pyturso; raw-engine tests run on local pyturso except the test_turso_cloud_* ones, and other drift shows in the target-parametrized tests"
 name = "Raw-engine tests run on local pyturso, Cloud-only facts on Turso Cloud"
-verified = "2026-11-23 pyturso 0.8.4"
+verified = "2026-12-04 pyturso 0.9.0rc8"
 where = ["tests/core/test_turso_assumptions.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso date functions keep milliseconds at most"
 test = "tests/core/test_turso_assumptions.py::test_turso_answers[date-functions-keep-milliseconds]"
 where = ["dj_turso/operations.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso's dialect tracks SQLite 3.50.4"
 test = "tests/core/test_turso_assumptions.py::test_turso_answers[sqlite-dialect-version]"
 where = ["dj_turso/base.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 name = "Turso keeps SQLite's limit of 2000 result columns"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-more-than-2000-columns]"
 where = ["dj_turso/operations.py"]
@@ -325,7 +325,7 @@ verified = "2026-11-24 Turso Cloud"
 where = ["dj_turso/session.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.9.0-pre.8/COMPAT.md"
 manual = "UNCONFIRMED: local pyturso 0.8.4 binds 100000 parameters; check Turso Cloud and turso_serverless before keeping MAX_QUERY_PARAMS"
 name = "Turso keeps SQLite's limit of 32766 query parameters"
 verified = "2026-11-24 unconfirmed"
