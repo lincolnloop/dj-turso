@@ -96,59 +96,6 @@ tests = [
 ]
 
 [[cause]]
-issue = "https://github.com/tursodatabase/turso/issues/10665"
-kind = "upstream-bug"
-name = "subquery in HAVING returns wrong rows"
-reason = "Turso returns the wrong rows, silently, for a subquery inside HAVING"
-tests = [
-  "tests/vendor/django/aggregation_regress/tests.py::AggregationTests::test_having_subquery_select",
-  "tests/vendor/django/annotations/tests.py::NonAggregateAnnotationTestCase::test_annotation_filter_with_subquery",
-]
-
-[[cause]]
-issue = "https://github.com/tursodatabase/turso/issues/8550"
-kind = "upstream-bug"
-name = "compound SELECT in WHERE subquery"
-reason = "Turso rejects UNION/INTERSECT/EXCEPT inside a WHERE subquery"
-tests = [
-  "tests/vendor/django/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_intersection_in_nested_subquery",
-  "tests/vendor/django/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_union_in_subquery",
-  "tests/vendor/django/queries/test_qs_combinators.py::QuerySetSetOperationTests::test_union_in_subquery_related_outerref",
-]
-
-[[cause]]
-issue = "https://github.com/tursodatabase/turso/pull/10952"
-kind = "upstream-bug"
-name = "mixed-case quoted table in qualified UPDATE"
-reason = "Turso fails to resolve a mixed-case quoted table name referenced as a qualified column in UPDATE; fixed upstream, awaiting a pyturso release"
-tests = [
-  "tests/vendor/django/expressions/tests.py::FTimeDeltaTests::test_datetime_subtraction_microseconds",
-  "tests/vendor/django/expressions/tests.py::FTimeDeltaTests::test_delta_update",
-  "tests/vendor/django/expressions/tests.py::FTimeDeltaTests::test_negative_timedelta_update",
-  "tests/vendor/django/queries/test_bulk_update.py::BulkUpdateTests::test_booleanfield",
-]
-
-[[cause]]
-issue = "https://github.com/tursodatabase/turso/pull/11095"
-kind = "upstream-bug"
-name = "PRAGMA foreign_keys=OFF honored inside a transaction"
-reason = "SQLite ignores PRAGMA foreign_keys inside a transaction; Turso applies it, so Django sees constraint checks disabled where it expects them still on; fixed upstream, awaiting a pyturso release"
-tests = [
-  "tests/vendor/django/backends/sqlite/tests.py::SchemaTests::test_constraint_checks_disabled_atomic_allowed",
-  "tests/vendor/django/backends/sqlite/tests.py::SchemaTests::test_disable_constraint_checking_failure_disallowed",
-  "tests/vendor/django/fixtures/tests.py::FixtureLoadingTests::test_loaddata_error_message",
-]
-
-[[cause]]
-issue = "https://github.com/tursodatabase/turso/issues/9429"
-kind = "upstream-bug"
-name = "case-only RENAME COLUMN"
-reason = "Turso rejects renaming a column to a name differing only in case as a duplicate column"
-tests = [
-  "tests/vendor/django/migrations/test_operations.py::OperationTests::test_rename_field_case",
-]
-
-[[cause]]
 kind = "turso-limitation"
 match = 'Locking error: Failed locking file .+\. File is locked by another process'
 name = "second process cannot open the test database"
@@ -168,4 +115,14 @@ tests = [
   "tests/vendor/django/schema/tests.py::SchemaTests::test_add_datefield_and_datetimefield_use_effective_default",
   "tests/vendor/django/timezones/tests.py::LegacyDatabaseTests::test_cursor_execute_returns_naive_datetime",
   "tests/vendor/django/timezones/tests.py::NewDatabaseTests::test_cursor_execute_returns_naive_datetime",
+]
+
+[[cause]]
+kind = "turso-limitation"
+match = '^Expression tree is too large \(maximum depth 100\)$'
+name = "expression tree depth limit of 100"
+raises = "django.db.utils.OperationalError"
+reason = "Turso caps an expression tree at depth 100, where SQLite allows 1000; Django's update with a negative timedelta nests deeper"
+tests = [
+  "tests/vendor/django/expressions/tests.py::FTimeDeltaTests::test_negative_timedelta_update",
 ]

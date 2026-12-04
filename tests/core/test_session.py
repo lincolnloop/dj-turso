@@ -113,7 +113,7 @@ def test_failed_session_setup_closes_socket(
     with pytest.raises(django.db.OperationalError) as excinfo:
         proxied_target.ensure_connection()
 
-    assert str(excinfo.value) == "Tursodb error: Parse error: no such table: missing"
+    assert str(excinfo.value) == "Tursodb error: no such table: missing"
     assert proxy.wait_for_open_connection_count(0) == 0
 
 
@@ -936,9 +936,7 @@ def test_failed_held_statement_raises_at_next_query_and_skips_it(
         rows = cursor.fetchall()
         proxied_target.rollback()
 
-    assert str(excinfo.value) == (
-        "Tursodb error: Transaction error: no such savepoint: missing"
-    )
+    assert str(excinfo.value) == "Tursodb error: no such savepoint: missing"
     assert rows == []
 
 

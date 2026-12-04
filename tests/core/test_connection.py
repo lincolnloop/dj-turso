@@ -6,6 +6,7 @@ import django.db
 import django.db.utils
 import pytest
 import pytest_django
+from packaging import version
 
 from dj_turso import base
 from tests.core import models
@@ -23,7 +24,10 @@ def test_queries_run_on_turso_engine(target: base.DatabaseWrapper) -> None:
         cursor.execute("SELECT turso_version()")
         rows = cursor.fetchall()
 
-    assert rows == [(importlib.metadata.version("pyturso"),)]
+    # The engine spells a pre-release its own way (0.9.0-pre.8 for PyPI's 0.9.0rc8).
+    assert [version.Version(engine_version) for (engine_version,) in rows] == [
+        version.Version(importlib.metadata.version("pyturso"))
+    ]
 
 
 def test_select_returns_row(target: base.DatabaseWrapper) -> None:

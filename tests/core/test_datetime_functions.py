@@ -582,22 +582,8 @@ def test_date_arithmetic_unique_index_rejects_duplicate() -> None:
             duration=dt.timedelta(hours=2),
         )
 
-    assert str(excinfo.value) == (
-        "UNIQUE constraint failed: core_shift.((STRFTIME (CASE WHEN INSTR "
-        "(\"start\", ' ') THEN '%Y-%m-%d %H:%M:%S' WHEN INSTR (\"start\", ':') "
-        "THEN '%H:%M:%S' ELSE '%Y-%m-%d' END, (((UNIXEPOCH (\"start\") * "
-        "1000000 + CASE WHEN INSTR (\"start\", '.') THEN CAST (SUBSTR (SUBSTR "
-        "(\"start\", INSTR (\"start\", '.') + 1) || '000000', 1, 6) AS INTEGER) "
-        'ELSE 0 END) + "duration") - (((((UNIXEPOCH ("start") * 1000000 + '
-        'CASE WHEN INSTR ("start", \'.\') THEN CAST (SUBSTR (SUBSTR ("start", '
-        "INSTR (\"start\", '.') + 1) || '000000', 1, 6) AS INTEGER) ELSE 0 END)"
-        ' + "duration") % 1000000) + 1000000) % 1000000)) / 1000000, '
-        "'unixepoch') || CASE WHEN INSTR (\"start\", ':') THEN \"REPLACE\" "
-        "(PRINTF ('.%06d', (((((UNIXEPOCH (\"start\") * 1000000 + CASE WHEN "
-        'INSTR ("start", \'.\') THEN CAST (SUBSTR (SUBSTR ("start", INSTR '
-        "(\"start\", '.') + 1) || '000000', 1, 6) AS INTEGER) ELSE 0 END) + "
-        "\"duration\") % 1000000) + 1000000) % 1000000)), '.000000', '') ELSE "
-        "'' END))"
+    assert (
+        str(excinfo.value) == "UNIQUE constraint failed: index 'shift_unique_deadline'"
     )
 
 

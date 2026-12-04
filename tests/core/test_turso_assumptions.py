@@ -64,17 +64,17 @@ def test_turso_answers(rows: list[tuple[t.Any, ...]], sql: str) -> None:
     ("message", "sql"),
     [
         pytest.param(
-            "Parse error: no such function: BIT_AND",
+            "no such function: BIT_AND",
             "SELECT BIT_AND(1)",
             id="no-bit-and-aggregate",
         ),
         pytest.param(
-            "Parse error: no such function: BIT_OR",
+            "no such function: BIT_OR",
             "SELECT BIT_OR(1)",
             id="no-bit-or-aggregate",
         ),
         pytest.param(
-            "Parse error: no such function: BIT_XOR",
+            "no such function: BIT_XOR",
             "SELECT BIT_XOR(1)",
             id="no-bit-xor-aggregate",
         ),
@@ -85,32 +85,32 @@ def test_turso_answers(rows: list[tuple[t.Any, ...]], sql: str) -> None:
             id="generated-columns-need-experimental-flag",
         ),
         pytest.param(
-            "Parse error: no such function: md5",
+            "no such function: md5",
             "SELECT md5('a')",
             id="no-md5-function",
         ),
         pytest.param(
-            "Parse error: no such function: sha1",
+            "no such function: sha1",
             "SELECT sha1('a')",
             id="no-sha1-function",
         ),
         pytest.param(
-            "Parse error: no such function: sha224",
+            "no such function: sha224",
             "SELECT sha224('a')",
             id="no-sha224-function",
         ),
         pytest.param(
-            "Parse error: no such function: sha256",
+            "no such function: sha256",
             "SELECT sha256('a')",
             id="no-sha256-function",
         ),
         pytest.param(
-            "Parse error: no such function: sha384",
+            "no such function: sha384",
             "SELECT sha384('a')",
             id="no-sha384-function",
         ),
         pytest.param(
-            "Parse error: no such function: sha512",
+            "no such function: sha512",
             "SELECT sha512('a')",
             id="no-sha512-function",
         ),
@@ -130,7 +130,7 @@ def test_turso_answers(rows: list[tuple[t.Any, ...]], sql: str) -> None:
             id="no-aggregate-order-by",
         ),
         pytest.param(
-            "Parse error: too many columns in result set",
+            "too many columns in result set",
             "SELECT " + ", ".join(["1"] * 2001),
             id="no-more-than-2000-columns",
         ),
@@ -307,12 +307,12 @@ def test_pyturso_binds_integer_past_64_bits_as_float() -> None:
 def test_pyturso_refuses_unbindable_parameter() -> None:
     connection = turso.connect(":memory:", isolation_level=None)
 
-    with pytest.raises(turso.DatabaseError) as excinfo:
+    with pytest.raises(turso.ProgrammingError) as excinfo:
         connection.execute("SELECT ?", (object(),))
 
-    assert str(excinfo.value) == (
-        "unexpected parameter value, "
-        "only None, numbers, strings and bytes are supported"
+    assert type(excinfo.value) is turso.ProgrammingError
+    assert (
+        str(excinfo.value) == "Error binding parameter: type 'object' is not supported"
     )
 
 

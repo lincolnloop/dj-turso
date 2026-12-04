@@ -33,9 +33,7 @@ def test_unique_violation_raises_integrity_error_with_cause(
     ("message", "sql"),
     [
         pytest.param(
-            "Parse error: no such table: missing",
-            "SELECT * FROM missing",
-            id="parse-error",
+            "no such table: missing", "SELECT * FROM missing", id="parse-error"
         ),
         pytest.param('near "SELEC": syntax error', "SELEC 1", id="syntax-error"),
         pytest.param("incomplete input", "SELECT 1 FROM", id="incomplete-input"),
@@ -76,7 +74,7 @@ def test_engine_error_while_fetching_raises_operational_error(
         with pytest.raises(django.db.OperationalError) as excinfo:
             fetch(cursor)
 
-    assert str(excinfo.value) == "Parse error: malformed JSON"
+    assert str(excinfo.value) == "malformed JSON"
 
 
 def test_second_process_on_open_database_raises_operational_error(

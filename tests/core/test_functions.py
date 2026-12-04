@@ -452,7 +452,4 @@ def test_bitxor_unique_index_rejects_duplicate() -> None:
     with pytest.raises(django.db.IntegrityError) as excinfo:
         models.Counter.objects.create(value=4, mask=2)
 
-    assert str(excinfo.value) == (
-        "UNIQUE constraint failed: "
-        'core_counter.((("value" | "mask") - ("value" & "mask")))'
-    )
+    assert str(excinfo.value) == "UNIQUE constraint failed: index 'counter_unique_xor'"

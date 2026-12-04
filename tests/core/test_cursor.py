@@ -135,22 +135,19 @@ def test_integer_choices_filter_binds_as_integer() -> None:
 def test_unbindable_parameter_is_not_bound(
     driver_target: base.DatabaseWrapper, value: t.Any
 ) -> None:
-    error_class = {
-        "cloud": django.db.ProgrammingError,
-        "pyturso": django.db.OperationalError,
-        "stub": django.db.ProgrammingError,
-    }[driver_target.alias]
-
-    with driver_target.cursor() as cursor, pytest.raises(error_class) as excinfo:
+    with (
+        driver_target.cursor() as cursor,
+        pytest.raises(django.db.ProgrammingError) as excinfo,
+    ):
         cursor.execute("SELECT %s", [value])
 
-    assert type(excinfo.value) is error_class
+    assert type(excinfo.value) is django.db.ProgrammingError
     assert (
         str(excinfo.value)
         == {
             "cloud": f"Unsupported value type: {type(value).__name__}",
-            "pyturso": "unexpected parameter value, only None, numbers, strings and "
-            "bytes are supported",
+            "pyturso": "Error binding parameter: "
+            f"type '{type(value).__name__}' is not supported",
             "stub": f"Unsupported value type: {type(value).__name__}",
         }[driver_target.alias]
     )
