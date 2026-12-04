@@ -49,7 +49,7 @@ def test_ordered_aggregate_orders_values() -> None:
     assert result == {"names": "c,b,a"}
 
 
-def test_generated_field_fails_database_system_check(
+def test_persisted_generated_field_fails_database_system_check(
     monkeypatch: pytest.MonkeyPatch,
     settings: pytest_django.Settings,
     tmp_path: pathlib.Path,
@@ -79,11 +79,9 @@ def test_generated_field_fails_database_system_check(
         "SystemCheckError: System check identified some issues:\n"
         "\n"
         "ERRORS:\n"
-        "generated_app.Square.area: (fields.E220) Turso does not support "
-        "GeneratedFields.\n"
         "generated_app.Square.area: (fields.E222) Turso does not support persisted "
         "GeneratedFields.\n"
         "\tHINT: Set db_persist=False on the field.\n"
         "\n"
-        "System check identified 2 issues (0 silenced)."
+        "System check identified 1 issue (0 silenced)."
     )

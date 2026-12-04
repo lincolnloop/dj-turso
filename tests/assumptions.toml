@@ -55,13 +55,7 @@ where = ["dj_turso/compiler.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso generated columns need an experimental flag"
-test = "tests/core/test_turso_assumptions.py::test_turso_refuses[generated-columns-need-experimental-flag]"
-where = ["dj_turso/features.py"]
-
-[[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-manual = "COMPAT.md still lists STORED generated columns as unsupported; the experimental flag hides it from a test"
+manual = "COMPAT.md still lists generated columns as virtual only"
 name = "Turso has no STORED generated columns"
 verified = "2026-11-23 pyturso 0.8.4"
 where = ["dj_turso/features.py"]

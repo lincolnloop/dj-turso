@@ -13,7 +13,6 @@ class DatabaseFeatures(sqlite_features.DatabaseFeatures):
     supports_aggregate_order_by_clause = True
     # Built into Turso, where Django's sqlite3 backend needs Python 3.14's uuid7().
     supports_uuid7_function = True
-    # Generated columns need an experimental flag, off by default, and Turso has
-    # no STORED form.
+    # Turso's generated columns are virtual only.
     supports_stored_generated_columns = False
-    supports_virtual_generated_columns = False
+    supports_virtual_generated_columns = True

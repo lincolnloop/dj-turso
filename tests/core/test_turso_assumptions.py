@@ -98,12 +98,6 @@ def test_turso_answers(rows: list[tuple[t.Any, ...]], sql: str) -> None:
             id="no-bit-xor-aggregate",
         ),
         pytest.param(
-            "Parse error: Generated columns require "
-            "--experimental-generated-columns flag",
-            "CREATE TABLE g (a INT, b INT GENERATED ALWAYS AS (a + 1) VIRTUAL)",
-            id="generated-columns-need-experimental-flag",
-        ),
-        pytest.param(
             "no such function: md5",
             "SELECT md5('a')",
             id="no-md5-function",

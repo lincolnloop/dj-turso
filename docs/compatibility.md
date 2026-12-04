@@ -101,8 +101,8 @@ query:
 - A regular expression Turso cannot compile: see
   [Regular expressions](#regular-expressions).
 
-`GeneratedField` fails Django's database system checks, which `migrate` runs: Turso's
-generated columns are experimental and off by default.
+A `GeneratedField` with `db_persist=True` fails Django's database system checks, which
+`migrate` runs: Turso's generated columns are virtual only.
 
 Division by zero, including `Cot(0)` and dividing a duration, returns `NULL`, as in
 SQLite and Turso.
