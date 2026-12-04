@@ -103,8 +103,8 @@ def adapt_params(params: t.Any) -> t.Any:
 
 
 # The storage forms Django's sqlite3 backend registers as stdlib adapters, which the
-# drivers lack; they bind only None, numbers, strings and bytes. pyturso would bind
-# an integer past 64 bits as a float, where stdlib sqlite3 raises.
+# drivers lack; they bind only None, numbers, strings and bytes. turso_serverless
+# would send an integer past 64 bits on as is, where stdlib sqlite3 and pyturso raise.
 def adapt_value(value: object) -> object:
     match value:
         case int() if not SMALLEST_INTEGER <= value <= LARGEST_INTEGER:

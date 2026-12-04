@@ -11,6 +11,7 @@ import typing as t
 import pytest
 import turso
 import turso_serverless
+from turso_serverless import protocol
 
 
 # Turso Cloud runs an older engine than the locked pyturso; these facts hold there
@@ -261,12 +262,11 @@ def test_pyturso_executemany_without_parameters_reports_minus_one() -> None:
     assert cursor.rowcount == -1
 
 
-def test_pyturso_binds_integer_past_64_bits_as_float() -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-
-    rows = connection.execute("SELECT ?", (2**70 + 1,)).fetchall()
-
-    assert rows == [(1.1805916207174113e21,)]
+def test_turso_serverless_sends_integer_past_64_bits_as_is() -> None:
+    assert protocol.encode_value(2**70 + 1) == {
+        "type": "integer",
+        "value": "1180591620717411303425",
+    }
 
 
 def test_pyturso_refuses_unbindable_parameter() -> None:

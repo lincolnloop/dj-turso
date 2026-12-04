@@ -199,9 +199,9 @@ test = "tests/core/test_turso_assumptions.py::test_pyturso_executemany_without_p
 where = ["dj_turso/cursor.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
-name = "pyturso binds an integer past 64 bits as a float"
-test = "tests/core/test_turso_assumptions.py::test_pyturso_binds_integer_past_64_bits_as_float"
+evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/serverless/python/turso_serverless/protocol.py"
+name = "turso_serverless sends an integer past 64 bits on as is"
+test = "tests/core/test_turso_assumptions.py::test_turso_serverless_sends_integer_past_64_bits_as_is"
 where = ["dj_turso/cursor.py"]
 
 [[assumption]]
