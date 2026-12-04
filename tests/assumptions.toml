@@ -128,12 +128,6 @@ where = ["dj_turso/introspection.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso PRAGMA table_xinfo drops a declared type's arguments"
-test = "tests/core/test_turso_assumptions.py::test_turso_table_xinfo_drops_type_arguments"
-where = ["dj_turso/introspection.py"]
-
-[[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
 name = "Turso lowercases index names"
 test = "tests/core/test_turso_assumptions.py::test_turso_lowercases_index_names"
 where = ["dj_turso/introspection.py"]

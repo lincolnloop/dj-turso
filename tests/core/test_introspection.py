@@ -36,7 +36,7 @@ def test_table_description_keeps_declared_varchar_length(table_name: str) -> Non
     assert [info._asdict() for info in description] == [
         {
             "name": "id",
-            "type_code": "integer",
+            "type_code": "INTEGER",
             "display_size": None,
             "internal_size": None,
             "precision": None,

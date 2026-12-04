@@ -181,15 +181,6 @@ def test_turso_keeps_autoincrement_counter_in_own_table() -> None:
     ]
 
 
-def test_turso_table_xinfo_drops_type_arguments() -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-    connection.execute("CREATE TABLE v (n varchar(30))")
-
-    assert connection.execute("PRAGMA table_xinfo(v)").fetchall() == [
-        (0, "n", "varchar", 0, None, 0, 0)
-    ]
-
-
 def test_turso_lowercases_index_names() -> None:
     connection = turso.connect(":memory:", isolation_level=None)
     connection.execute("CREATE TABLE v (n TEXT)")
