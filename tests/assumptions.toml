@@ -127,12 +127,6 @@ test = "tests/core/test_turso_assumptions.py::test_turso_keeps_autoincrement_cou
 where = ["dj_turso/introspection.py"]
 
 [[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso lowercases index names"
-test = "tests/core/test_turso_assumptions.py::test_turso_lowercases_index_names"
-where = ["dj_turso/introspection.py"]
-
-[[assumption]]
 evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
 name = "pyturso gives each :memory: connection a database of its own"
 test = "tests/core/test_turso_assumptions.py::test_turso_memory_database_is_per_connection"

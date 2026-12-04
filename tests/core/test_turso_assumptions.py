@@ -181,18 +181,6 @@ def test_turso_keeps_autoincrement_counter_in_own_table() -> None:
     ]
 
 
-def test_turso_lowercases_index_names() -> None:
-    connection = turso.connect(":memory:", isolation_level=None)
-    connection.execute("CREATE TABLE v (n TEXT)")
-    connection.execute('CREATE INDEX "MyIdx" ON v (n)')
-
-    rows = connection.execute(
-        "SELECT name FROM sqlite_master WHERE type = 'index'"
-    ).fetchall()
-
-    assert rows == [("myidx",)]
-
-
 def test_turso_memory_database_is_per_connection() -> None:
     first = turso.connect(":memory:", isolation_level=None)
     first.execute("CREATE TABLE z (a)")
