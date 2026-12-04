@@ -281,17 +281,17 @@ def test_pyturso_refuses_unbindable_parameter() -> None:
     )
 
 
-def test_pyturso_returning_write_raises_constraint_error_on_fetch() -> None:
+def test_pyturso_holds_returning_write_open_until_fetched() -> None:
     connection = turso.connect(":memory:", isolation_level=None)
-    connection.execute("CREATE TABLE u (a INT UNIQUE)")
-    connection.execute("INSERT INTO u VALUES (1)")
+    connection.execute("CREATE TABLE u (a INT)")
+    connection.execute("BEGIN")
     cursor = connection.cursor()
-    cursor.execute("INSERT INTO u VALUES (1) RETURNING a")
+    cursor.execute("INSERT INTO u VALUES (1), (2) RETURNING a")
 
-    with pytest.raises(turso.IntegrityError) as excinfo:
-        cursor.fetchall()
+    with pytest.raises(turso.OperationalError) as excinfo:
+        connection.execute("SAVEPOINT s")
 
-    assert str(excinfo.value) == "UNIQUE constraint failed: u.a"
+    assert str(excinfo.value) == ("cannot open savepoint - SQL statements in progress")
 
 
 def test_turso_cloud_foreign_key_check_reports_no_rows(cloud_cursor: t.Any) -> None:

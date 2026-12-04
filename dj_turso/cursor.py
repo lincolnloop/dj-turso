@@ -42,9 +42,8 @@ class TursoCursorWrapper:
         rowcount: int = self.cursor.rowcount
         return rowcount
 
-    # pyturso runs a statement that returns rows only as they are fetched: a
-    # RETURNING write would raise its constraint errors late, and hold the
-    # statement open so a savepoint cannot start. Run it to completion now.
+    # pyturso holds a statement that returns rows open until they are all fetched,
+    # so a savepoint cannot start after a RETURNING write. Run it to completion now.
     def execute(self, query: str, params: t.Any = None) -> t.Self:
         self.ran_no_statements = False
         self.buffered_rows = None

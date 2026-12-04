@@ -212,8 +212,8 @@ where = ["dj_turso/cursor.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
-name = "pyturso runs a RETURNING write only as its rows are fetched"
-test = "tests/core/test_turso_assumptions.py::test_pyturso_returning_write_raises_constraint_error_on_fetch"
+name = "pyturso holds a RETURNING write open until its rows are fetched"
+test = "tests/core/test_turso_assumptions.py::test_pyturso_holds_returning_write_open_until_fetched"
 where = ["dj_turso/cursor.py"]
 
 [[assumption]]
