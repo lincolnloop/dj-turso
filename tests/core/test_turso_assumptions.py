@@ -205,10 +205,10 @@ def test_pyturso_binds_placeholders(
     ("make_owner", "message", "name"),
     [
         pytest.param(
-            lambda: turso,
-            "module 'turso' has no attribute 'Binary'",
+            lambda: turso_serverless,
+            "module 'turso_serverless' has no attribute 'Binary'",
             "Binary",
-            id="no-binary",
+            id="serverless-no-binary",
         ),
         pytest.param(
             lambda: turso.connect(":memory:", isolation_level=None),
@@ -224,7 +224,7 @@ def test_pyturso_binds_placeholders(
         ),
     ],
 )
-def test_pyturso_lacks_stdlib_api(
+def test_driver_lacks_stdlib_api(
     make_owner: collections.abc.Callable[[], object], message: str, name: str
 ) -> None:
     owner = make_owner()

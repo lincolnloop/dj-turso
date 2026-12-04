@@ -32,7 +32,8 @@ class DatabaseModule(types.ModuleType):
     connect: collections.abc.Callable[..., t.Any]
     is_usable: collections.abc.Callable[[t.Any], bool]
     set_up_session: collections.abc.Callable[[t.Any, list[str]], None]
-    # Stdlib sqlite3's Binary: the drivers have none, and the cursor binds it as bytes.
+    # Stdlib sqlite3's Binary, as pyturso's: turso_serverless has none, and the cursor
+    # binds it as bytes.
     Binary = memoryview
     Error: type[Exception]
     InterfaceError: type[Exception]
