@@ -144,11 +144,6 @@ def test_turso_answers(rows: list[tuple[t.Any, ...]], sql: str) -> None:
             id="no-format-placeholders",
         ),
         pytest.param(
-            "Parse error: ORDER BY clause is not supported yet in aggregate functions",
-            "SELECT group_concat(x, ',' ORDER BY x) FROM (SELECT 'a' AS x)",
-            id="no-aggregate-order-by",
-        ),
-        pytest.param(
             "too many columns in result set",
             "SELECT " + ", ".join(["1"] * 2001),
             id="no-more-than-2000-columns",

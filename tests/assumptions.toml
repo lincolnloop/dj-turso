@@ -319,12 +319,6 @@ where = ["dj_turso/base.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
-name = "Turso has no ORDER BY inside an aggregate"
-test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-aggregate-order-by]"
-where = ["dj_turso/features.py"]
-
-[[assumption]]
-evidence = "https://github.com/tursodatabase/turso/blob/v0.8.4/COMPAT.md"
 name = "Turso keeps SQLite's limit of 2000 result columns"
 test = "tests/core/test_turso_assumptions.py::test_turso_refuses[no-more-than-2000-columns]"
 where = ["dj_turso/operations.py"]

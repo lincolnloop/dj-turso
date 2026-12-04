@@ -37,17 +37,16 @@ def test_captured_query_shows_quoted_parameters() -> None:
 
 
 @pytest.mark.django_db
-def test_ordered_aggregate_raises_not_supported_error() -> None:
-    models.Tag.objects.create(name="a")
-
-    with pytest.raises(django.db.NotSupportedError) as excinfo:
-        models.Tag.objects.aggregate(
-            names=aggregates.StringAgg("name", expressions.Value(","), order_by="-name")
-        )
-
-    assert str(excinfo.value) == (
-        "This database backend does not support specifying an order on aggregates."
+def test_ordered_aggregate_orders_values() -> None:
+    models.Tag.objects.bulk_create(
+        [models.Tag(name="b"), models.Tag(name="c"), models.Tag(name="a")]
     )
+
+    result = models.Tag.objects.aggregate(
+        names=aggregates.StringAgg("name", expressions.Value(","), order_by="-name")
+    )
+
+    assert result == {"names": "c,b,a"}
 
 
 def test_generated_field_fails_database_system_check(
