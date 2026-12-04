@@ -72,20 +72,21 @@ def test_options_pass_through_to_driver(
             "default": {
                 "ENGINE": "dj_turso",
                 "NAME": str(tmp_path / "default.db"),
-                "OPTIONS": {"experimental_features": "generated_columns"},
+                "OPTIONS": {"experimental_features": "attach"},
             }
         }
     )
     connection = handler["default"]
 
     with django_db_blocker.unblock(), connection.cursor() as cursor:
-        cursor.execute("CREATE TABLE item (a INTEGER, b INTEGER AS (a + 1))")
-        cursor.execute("INSERT INTO item (a) VALUES (1)")
-        cursor.execute("SELECT a, b FROM item")
+        cursor.execute("ATTACH ':memory:' AS other")
+        cursor.execute("CREATE TABLE other.item (a INTEGER)")
+        cursor.execute("INSERT INTO other.item VALUES (1)")
+        cursor.execute("SELECT a FROM other.item")
         rows = cursor.fetchall()
     connection.close()
 
-    assert rows == [(1, 2)]
+    assert rows == [(1,)]
 
 
 def test_auth_token_with_local_name_raises_type_error(
