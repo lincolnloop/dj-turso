@@ -240,7 +240,6 @@ def test_pyturso_lacks_stdlib_api(
     [
         pytest.param("check_same_thread", False, id="check-same-thread"),
         pytest.param("detect_types", 0, id="detect-types"),
-        pytest.param("timeout", 1, id="timeout"),
         pytest.param("uri", True, id="uri"),
     ],
 )

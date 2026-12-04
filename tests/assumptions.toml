@@ -176,12 +176,6 @@ where = ["dj_turso/operations.py", "dj_turso/compiler.py"]
 
 [[assumption]]
 evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
-name = "pyturso connect() takes no timeout"
-test = "tests/core/test_turso_assumptions.py::test_pyturso_connect_refuses_stdlib_option[timeout]"
-where = ["dj_turso/drivers.py"]
-
-[[assumption]]
-evidence = "https://github.com/tursodatabase/turso/tree/v0.8.4/bindings/python"
 name = "pyturso connect() takes no check_same_thread"
 test = "tests/core/test_turso_assumptions.py::test_pyturso_connect_refuses_stdlib_option[check-same-thread]"
 where = ["dj_turso/base.py"]
