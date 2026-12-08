@@ -358,17 +358,17 @@ wheels = [
 
 [[package]]
 name = "pyturso"
-version = "0.9.0rc8"
+version = "0.9.0rc9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d5/26/937c85cbeef0c69a85c8915a2a55697adbae746b5ef80b763122cd63f123/pyturso-0.9.0rc8.tar.gz", hash = "sha256:cb9c8e26f28a2324398398cf81bdf2e936b5b7538230d0dd8bab468d966ba7f4", size = 3607937, upload-time = "2026-12-02T13:29:50.581Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6d/83/bffe766b7127013e114e9374ef3646b14476a70e5daf1f7af3e0b0ffa302/pyturso-0.9.0rc9.tar.gz", hash = "sha256:1707db6adf0cbf52e71ec66dcb954df46ca4a8855c8fe9a133ffc6e6ca6d1f1c", size = 3674068, upload-time = "2026-12-07T22:28:01.637Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/68/74/683a835985b0820157f3c3389ef6ca0347b8b85e4b8cd88bedce7f29fcd6/pyturso-0.9.0rc8-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:f66d78ed6a9a7d9b9c4b8477d8b69e3ab6f5a6be6a1b086206ef0fffea5fefc4", size = 10284937, upload-time = "2026-12-02T13:29:41.606Z" },
-    { url = "https://files.pythonhosted.org/packages/49/0c/addd53d12eb08478f8a5021c5d6ecde609064bee95d81b6fbbab7a8ac622/pyturso-0.9.0rc8-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:89123aef97352ebec57d347301398429ea1ca76cfc7a2efdf696666fae57018a", size = 8997515, upload-time = "2026-12-02T13:29:43.68Z" },
-    { url = "https://files.pythonhosted.org/packages/99/4f/ea3e7f6e3294617cceb7e808348783b338a2a7705823889f488d9a7d51f5/pyturso-0.9.0rc8-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:fc76d36fb2c2decd26f7d7e9c6103de8711ed7a00aa3c2ef7fe4ed35bb69b9c6", size = 30049700, upload-time = "2026-12-02T13:29:45.64Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/02/a98111489a312537de8d9ea18c0e2cc023a06eb76faa6a14588fff56bcbd/pyturso-0.9.0rc8-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:639ea0cd90af2012fc32d29b1dc6f0d7f1fe2e27903231495719f3d09e66295b", size = 32049120, upload-time = "2026-12-02T13:29:48.604Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/8a/67e14320bd8d91a006b3b87da6a562dbab63de360959149286e9df8926c3/pyturso-0.9.0rc9-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:e05789c00709a6df7d4555117f0e2fd1fa776189da42ca46fe080d9f5847093d", size = 10341095, upload-time = "2026-12-07T22:27:52.906Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/80/bf4625106ad166b1dba618873b396288036cc356b6684b1db1eda984a248/pyturso-0.9.0rc9-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:0653f3e35466f181c71e2c51260c65d880b7d1045982b059650750f41bacbed8", size = 9062979, upload-time = "2026-12-07T22:27:54.76Z" },
+    { url = "https://files.pythonhosted.org/packages/06/6c/aac27a5d2e448ee9c43960294921254cb618dbea5519fa1d12d4f32c9a20/pyturso-0.9.0rc9-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:7f8d8b251c41511d108893f9fe07dd4ab6423cb18e13b424dddf5bb191f9edeb", size = 30274775, upload-time = "2026-12-07T22:27:56.93Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/4b/8c8bfd297f78e8ee044998522edfff2ff65f85cc12ab2c07ed9a92de1527/pyturso-0.9.0rc9-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:034f71885a5e75a65f7b33406eaed7d910c140c7698e9664e27b135ccb80f4b0", size = 32310260, upload-time = "2026-12-07T22:27:59.378Z" },
 ]
 
 [[package]]
