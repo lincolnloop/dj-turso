@@ -20,7 +20,7 @@ workflows:
     '.github/workflows/renovate.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'renovatebot/github-action@v48.0.1'
+        - 'renovatebot/github-action@v48.0.2'
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
@@ -92,8 +92,8 @@ dependencies:
         repo_id: 178055147
         uses:
             - 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405'
-    'renovatebot/github-action@v48.0.1':
-        ref: 'v48.0.1'
-        commit: 'sha1-6ade2f452bcca36cb9f578a9ca21cb1f16894fa5'
+    'renovatebot/github-action@v48.0.2':
+        ref: 'v48.0.2'
+        commit: 'sha1-0f8f1d776438c9c3eac685549bef128e74fc332d'
         owner_id: 38656520
         repo_id: 252754603
