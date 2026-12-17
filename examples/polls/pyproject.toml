@@ -10,7 +10,7 @@ dev = [
 [project]
 dependencies = [
   "dj-turso[serverless]",
-  "django-debug-toolbar==8.0.0",
+  "django-debug-toolbar==9.0.0",
   "django==6.1.4",
 ]
 name = "dj-turso-example-polls"
