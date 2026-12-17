@@ -45,7 +45,7 @@ repos:
       - id: uv-sort
 
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.1
+    rev: v3.10.2
     hooks:
       - id: prettier
         exclude: \.html$
@@ -63,7 +63,7 @@ repos:
         types: [python]
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.12.1
+    rev: 45.25.3
     hooks:
       - id: renovate-config-validator
         args: [--strict]
