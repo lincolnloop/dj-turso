@@ -4,7 +4,6 @@ addopts = [
   "--cov",
   "--cov-append",
   "--cov-report=xml",
-  "--junitxml=junit-tooling.xml",
   "--strict-markers",
   "-p",
   "no:django",
