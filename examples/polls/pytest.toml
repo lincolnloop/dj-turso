@@ -3,7 +3,6 @@ DJANGO_SETTINGS_MODULE = "mysite.settings"
 addopts = [
   "--cov",
   "--cov-report=term",
-  "--junitxml=junit-examples-polls.xml",
   "--strict-markers",
 ]
 env = ["ENABLE_DEBUG_TOOLBAR=0"]
